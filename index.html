@@ -750,7 +750,7 @@ details.b-msg[open] { display: grid; gap: 8px; }
     const book = keys.filter(k => BOOK_RE.test(k)), agg = keys.filter(k => AGG_RE.test(k));
     let praise = '';
     if (an && an.str && an.str.length) praise = `Посмотрел «${shortName(r.name)}» в 2ГИС, в отзывах о вас пишут: «${lc(an.str[0])}»${an.str[1] ? `, «${lc(an.str[1])}»` : ''}.`;
-    else if (n >= 20) praise = `Посмотрел «${shortName(r.name)}» в 2ГИС: у вас ${n} ${plural(n, 'отзыв', 'отзыва', 'отзывов')}${r.rating ? ` и рейтинг ${ruNum(r.rating)}` : ''}, клиенты вас знают.`;
+    else if (n >= 20) praise = `Посмотрел «${shortName(r.name)}» в 2ГИС: у вас ${n} ${plural(n, 'отзыв', 'отзыва', 'отзывов')}${r.rating >= 4.3 ? ` и рейтинг ${ruNum(r.rating)}` : ''}, клиенты вас знают.`;
     else praise = `Посмотрел «${shortName(r.name)}» в 2ГИС.`;
     const pain = an && an.pc ? ['call', 'wait', 'price', 'deliv'].find(c => an.pc[c]) : '';
     let extra = '';
@@ -795,7 +795,7 @@ details.b-msg[open] { display: grid; gap: 8px; }
     if (keys.includes('Taplink')) out.push('всё, что сейчас в Taplink, но так, чтобы вас находили в Яндексе');
     if ((r.branches || 1) > 1) out.push(`все ${r.branches} ${plural(r.branches, 'точка', 'точки', 'точек')} на карте с графиком работы`);
     if (keys.includes('VK') || keys.includes('Telegram')) out.push(`свежие фото и новости из вашего ${keys.includes('VK') ? 'ВКонтакте' : 'Telegram-канала'}`);
-    out.push(n >= 10 ? `ваши ${n} ${plural(n, 'отзыв', 'отзыва', 'отзывов')} из 2ГИС${r.rating ? ` с рейтингом ${ruNum(r.rating)}` : ''}` : 'отзывы клиентов');
+    out.push(r.rating && r.rating < 4 ? 'лучшие отзывы клиентов' : n >= 10 ? `ваши ${n} ${plural(n, 'отзыв', 'отзыва', 'отзывов')} из 2ГИС${r.rating >= 4.3 ? ` с рейтингом ${ruNum(r.rating)}` : ''}` : 'отзывы клиентов');
     return [...new Set(out)].slice(0, 7);
   }
   function firstMsg(r) {
